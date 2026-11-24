@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Venue {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  createdAt DateTime @default(now())
+  events    Event[]
+}
+
+model Organizer {
+  id        Int      @id @default(autoincrement())
+  name      String
+  birthYear Int?
+  createdAt DateTime @default(now())
+  events    Event[]
+}
+
+model Event {
+  id          Int        @id @default(autoincrement())
+  title       String
+  year        Int
+  durationMin Int
+  description String?
+  isShowing   Boolean    @default(true)
+  venueId     Int
+  organizerId Int?
+  createdAt   DateTime   @default(now())
+  venue       Venue      @relation(fields: [venueId], references: [id], onDelete: Restrict)
+  organizer   Organizer? @relation(fields: [organizerId], references: [id], onDelete: SetNull)
+  tickets     Ticket[]
+}
+
+model Ticket {
+  id           Int      @id @default(autoincrement())
+  rating       Int
+  comment      String?
+  attendeeName String
+  eventId      Int
+  createdAt    DateTime @default(now())
+  event        Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, attendeeName])
+}
