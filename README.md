@@ -23,3 +23,5 @@
 - Production орчны rate limiting болон нарийвчилсан CORS тохиргоо ороогүй.
 
 <!-- step-1 -->
+
+<!-- step-2 -->
