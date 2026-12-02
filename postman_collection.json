@@ -1,0 +1,161 @@
+﻿{
+  "info": {
+    "name": "Event Management REST API (Student 1033)",
+    "description": "Collection with 32 requests including happy paths and error cases (400, 404, 409).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "1. Health Check (200)", "request": { "method": "GET", "url": "http://localhost:3000/health" } },
+    { "name": "2. Get All Venues (200)", "request": { "method": "GET", "url": "http://localhost:3000/venues" } },
+    { "name": "3. Filter Venues by search & hasEvents (200)", "request": { "method": "GET", "url": "http://localhost:3000/venues?search=Hall&hasEvents=true" } },
+    { "name": "4. Get Venue by ID 1 (200)", "request": { "method": "GET", "url": "http://localhost:3000/venues/1" } },
+    {
+      "name": "5. Create Venue (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Postman Test Arena\"\n}" },
+        "url": "http://localhost:3000/venues"
+      }
+    },
+    {
+      "name": "6. Update Venue by ID 1 (200)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Updated Central Hall\"\n}" },
+        "url": "http://localhost:3000/venues/1"
+      }
+    },
+    { "name": "7. Get All Organizers (200)", "request": { "method": "GET", "url": "http://localhost:3000/organizers" } },
+    { "name": "8. Get Organizer by ID 1 (200)", "request": { "method": "GET", "url": "http://localhost:3000/organizers/1" } },
+    {
+      "name": "9. Create Organizer (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Anar Bat\",\n  \"birthYear\": 1995\n}" },
+        "url": "http://localhost:3000/organizers"
+      }
+    },
+    {
+      "name": "10. Update Organizer by ID 1 (200)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"birthYear\": 1994\n}" },
+        "url": "http://localhost:3000/organizers/1"
+      }
+    },
+    { "name": "11. Get Events with Pagination & Sort (200)", "request": { "method": "GET", "url": "http://localhost:3000/events?page=1&limit=5&sortBy=id&order=asc" } },
+    { "name": "12. Filter Events by isShowing & search (200)", "request": { "method": "GET", "url": "http://localhost:3000/events?isShowing=true&search=a" } },
+    { "name": "13. Get Event by ID 1 (200)", "request": { "method": "GET", "url": "http://localhost:3000/events/1" } },
+    { "name": "14. Get Event Stats by ID 1 (200)", "request": { "method": "GET", "url": "http://localhost:3000/events/1/stats" } },
+    {
+      "name": "15. Create Event (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Mongolia Tech Forum\",\n  \"year\": 2026,\n  \"durationMin\": 150,\n  \"description\": \"Annual technology conference\",\n  \"isShowing\": true,\n  \"venueId\": 1,\n  \"organizerId\": 1\n}" },
+        "url": "http://localhost:3000/events"
+      }
+    },
+    {
+      "name": "16. Update Event by ID 1 (200)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"durationMin\": 165\n}" },
+        "url": "http://localhost:3000/events/1"
+      }
+    },
+    { "name": "17. Get All Tickets with Pagination (200)", "request": { "method": "GET", "url": "http://localhost:3000/tickets?page=1&limit=10" } },
+    { "name": "18. Get Ticket by ID 1 (200)", "request": { "method": "GET", "url": "http://localhost:3000/tickets/1" } },
+    {
+      "name": "19. Create Ticket (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"rating\": 5,\n  \"comment\": \"Great organization\",\n  \"attendeeName\": \"postman_user_1\",\n  \"eventId\": 1\n}" },
+        "url": "http://localhost:3000/tickets"
+      }
+    },
+    {
+      "name": "20. Update Ticket by ID 1 (200)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"rating\": 4,\n  \"comment\": \"Updated feedback\"\n}" },
+        "url": "http://localhost:3000/tickets/1"
+      }
+    },
+    { "name": "21. ERR 400 - Invalid Venue ID param", "request": { "method": "GET", "url": "http://localhost:3000/venues/not-a-number" } },
+    {
+      "name": "22. ERR 400 - Missing Venue name on POST",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{}" },
+        "url": "http://localhost:3000/venues"
+      }
+    },
+    {
+      "name": "23. ERR 400 - Invalid Organizer birthYear",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Test Org\",\n  \"birthYear\": \"invalid\"\n}" },
+        "url": "http://localhost:3000/organizers"
+      }
+    },
+    {
+      "name": "24. ERR 400 - Event missing required fields",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Incomplete Event\"\n}" },
+        "url": "http://localhost:3000/events"
+      }
+    },
+    {
+      "name": "25. ERR 400 - Ticket rating out of range (1-5)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"rating\": 10,\n  \"attendeeName\": \"bad_rater\",\n  \"eventId\": 1\n}" },
+        "url": "http://localhost:3000/tickets"
+      }
+    },
+    { "name": "26. ERR 404 - Venue ID not found", "request": { "method": "GET", "url": "http://localhost:3000/venues/99999" } },
+    {
+      "name": "27. ERR 404 - Organizer ID not found",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Ghost Organizer\"\n}" },
+        "url": "http://localhost:3000/organizers/99999"
+      }
+    },
+    { "name": "28. ERR 404 - Event stats for missing Event ID", "request": { "method": "GET", "url": "http://localhost:3000/events/99999/stats" } },
+    { "name": "29. ERR 404 - Ticket ID not found on DELETE", "request": { "method": "DELETE", "url": "http://localhost:3000/tickets/99999" } },
+    {
+      "name": "30. ERR 409 - Duplicate Venue name",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Postman Test Arena\"\n}" },
+        "url": "http://localhost:3000/venues"
+      }
+    },
+    { "name": "31. ERR 409 - Delete Venue with linked Events (Restrict)", "request": { "method": "DELETE", "url": "http://localhost:3000/venues/1" } },
+    {
+      "name": "32. ERR 409 - Duplicate Ticket (eventId + attendeeName)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"rating\": 5,\n  \"attendeeName\": \"postman_user_1\",\n  \"eventId\": 1\n}" },
+        "url": "http://localhost:3000/tickets"
+      }
+    }
+  ]
+}
