@@ -1,27 +1,23 @@
 # Event Management REST API
 
-RESTful backend service built with **Node.js**, **Express**, **PostgreSQL**, **Prisma ORM**, and **Swagger UI**.
+- **Оюутны нэр / код**: Anar (ID: 1033)
+- **Сэдэв**: Event Management REST API (Venue, Organizer, Event, Ticket)
 
 ## Tech Stack
-- **Runtime**: Node.js
-- **Framework**: Express
-- **Database**: PostgreSQL
-- **ORM**: Prisma (`@prisma/client` & `prisma` v6.2.1)
-- **API Docs**: Swagger UI (`/docs`)
+- Node.js, Express, PostgreSQL, Prisma v6.2.1, Swagger UI (/docs), Postman (32 requests)
 
-## Domain Models & Relations
-- **Venue**: `id`, `name` (unique), `createdAt`, `events` (`Event[]`)
-- **Organizer**: `id`, `name`, `birthYear` (optional), `createdAt`, `events` (`Event[]`)
-- **Event**: `id`, `title`, `year`, `durationMin`, `description` (optional), `isShowing`, `venueId`, `organizerId` (optional), `createdAt`, `tickets` (`Ticket[]`)
-- **Ticket**: `id`, `rating` (1–5), `comment` (optional), `attendeeName`, `eventId`, `createdAt` — unique constraint on `(eventId, attendeeName)`
+## Domain Models & onDelete Rules
+- **Venue -> Event (onDelete: Restrict)**: Холбоотой event байгаа үед venue устгахыг хориглож 409 Conflict буцаана.
+- **Organizer -> Event (onDelete: SetNull)**: Зохион байгуулагчийг устгахад холбоотой event-үүдийн organizerId талбар null болж event-үүд хэвээр үлдэнэ.
+- **Event -> Ticket (onDelete: Cascade)**: Event устгахад түүнд хамаарах бүх ticket автоматаар хамт устана.
 
-### Delete Rules
-- `Venue -> Event`: `onDelete: Restrict` (prevents deleting a venue that still has events)
-- `Organizer -> Event`: `onDelete: SetNull` (sets `organizerId` to `null` when an organizer is deleted)
-- `Event -> Ticket`: `onDelete: Cascade` (deletes associated tickets when an event is deleted)
+## Асаах алхам (Setup & Run Locally)
+1. `npm install`
+2. `.env.example`-ээс хуулж `.env` үүсгэн `DATABASE_URL` болон `PORT` тохируулах (`.env` болон `node_modules` нь `.gitignore`-д орсон тул Git рүү орохгүй).
+3. `npx prisma migrate dev` болон `npm run seed` (дахин ажиллуулахад алдаа гарахгүй).
+4. `npm run dev` — Swagger UI: `http://localhost:3000/docs`, Postman: `postman_collection.json` Import хийх.
 
-## Setup & Run Locally
-
-1. Install dependencies:
-   ```bash
-   npm install
+## Мэдэж байгаа дутагдал (Known Limitations)
+- JWT Authentication болон эрхийн хяналт хараахан нэмэгдээгүй.
+- Автоматжуулсан unit/integration тест (Jest/Supertest) бичигдээгүй тул шалгалтыг postman_collection.json болон Swagger UI ашиглан хийж байгаа.
+- Production орчны rate limiting болон нарийвчилсан CORS тохиргоо ороогүй.
