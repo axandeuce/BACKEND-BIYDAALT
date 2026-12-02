@@ -21,3 +21,5 @@
 - JWT Authentication болон эрхийн хяналт хараахан нэмэгдээгүй.
 - Автоматжуулсан unit/integration тест (Jest/Supertest) бичигдээгүй тул шалгалтыг postman_collection.json болон Swagger UI ашиглан хийж байгаа.
 - Production орчны rate limiting болон нарийвчилсан CORS тохиргоо ороогүй.
+
+<!-- step-1 -->
